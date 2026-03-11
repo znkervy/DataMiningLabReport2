@@ -1,9 +1,14 @@
 import { useState } from "react";
 import { MenuRecommendations } from "../widgets/MenuRecommendations";
+import { ProcessedData } from "../../App";
 const imgGengar = '/images/Gengar\'s Confuse Ray Smoothie.png';
 const imgCurry = '/images/Pikachu and Squirtle\'s Best Friends Forever Curry Plate.png';
 
-export function MenuOptimizationTab() {
+interface MenuOptimizationTabProps {
+  processedData: ProcessedData | null;
+}
+
+export function MenuOptimizationTab({ processedData }: MenuOptimizationTabProps) {
   const [autoApprove, setAutoApprove] = useState(false);
   const [priceOptimization, setPriceOptimization] = useState(true);
 
@@ -18,7 +23,7 @@ export function MenuOptimizationTab() {
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
-          <MenuRecommendations />
+          <MenuRecommendations recommendations={processedData?.recommendations || null} />
           
           <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 shadow-sm">
             <h3 className="font-semibold text-[var(--foreground)] mb-4">Past Actions & Impact</h3>

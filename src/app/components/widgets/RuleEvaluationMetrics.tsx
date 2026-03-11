@@ -7,7 +7,7 @@ const imgEeveeCurry = '/images/Rice Plate Meal with Eevee.png';
 const imgPaldeanBurger = '/images/Paldean Form Wooper Burger.png';
 const imgEeveeCocoa = '/images/Cocoa.png';
 
-interface FPRule {
+export interface FPRule {
   id: string;
   antecedent: { name: string; image: string };
   consequent: { name: string; image: string };
@@ -19,8 +19,12 @@ interface FPRule {
   trend: "up" | "down";
 }
 
-export function RuleEvaluationMetrics() {
-  const rules: FPRule[] = [
+interface RuleEvaluationMetricsProps {
+  rules: FPRule[] | null;
+}
+
+export function RuleEvaluationMetrics({ rules }: RuleEvaluationMetricsProps) {
+  const defaultRules: FPRule[] = [
     {
       id: "rule1",
       antecedent: { name: "Paldean Wooper Burger", image: imgPaldeanBurger },
@@ -78,6 +82,8 @@ export function RuleEvaluationMetrics() {
     },
   ];
 
+  const displayRules = rules && rules.length > 0 ? rules : defaultRules;
+
   const TrendIcon = ({ trend }: { trend: "up" | "down" }) => {
     return trend === "up" ? (
       <TrendingUp className="w-4 h-4 text-[var(--success-green)]" />
@@ -98,7 +104,7 @@ export function RuleEvaluationMetrics() {
           <thead className="sticky top-0 bg-[var(--card)] z-10">
             <tr className="border-b-2 border-[var(--border)]">
               <th className="text-left py-3 px-4 text-sm font-semibold text-[var(--muted-foreground)]">
-                Rule (If X -&gt; Then Y)
+                Rule (If X → Then Y)
               </th>
               <th className="text-right py-3 px-4 text-sm font-semibold text-[var(--muted-foreground)]">
                 Support
@@ -118,7 +124,7 @@ export function RuleEvaluationMetrics() {
             </tr>
           </thead>
           <tbody>
-            {rules.map((rule) => (
+            {displayRules.map((rule) => (
               <tr
                 key={rule.id}
                 className="border-b border-[var(--border)] hover:bg-[var(--accent)] hover:bg-opacity-20 transition-colors"
@@ -169,7 +175,7 @@ export function RuleEvaluationMetrics() {
       
       <div className="mt-4 pt-4 border-t border-[var(--border)] flex items-center justify-between">
         <p className="text-sm text-[var(--muted-foreground)]">
-          Showing 5 of 23 active rules
+          Showing {displayRules.length} {displayRules.length === 5 ? 'of 23' : ''} active rules
         </p>
         <button className="text-sm font-semibold text-[var(--cafe-wood)] hover:underline">
           View All Rules →

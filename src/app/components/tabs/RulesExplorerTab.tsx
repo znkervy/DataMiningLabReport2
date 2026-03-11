@@ -1,7 +1,12 @@
 import { RuleEvaluationMetrics } from "../widgets/RuleEvaluationMetrics";
 import { Filter, Search, Download } from "lucide-react";
+import { ProcessedData } from "../../App";
 
-export function RulesExplorerTab() {
+interface RulesExplorerTabProps {
+  processedData: ProcessedData | null;
+}
+
+export function RulesExplorerTab({ processedData }: RulesExplorerTabProps) {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -30,7 +35,7 @@ export function RulesExplorerTab() {
       </div>
       
       <div className="h-[700px]">
-        <RuleEvaluationMetrics />
+        <RuleEvaluationMetrics rules={processedData?.rules || null} />
       </div>
     </div>
   );

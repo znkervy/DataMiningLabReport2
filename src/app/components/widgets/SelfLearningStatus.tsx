@@ -1,7 +1,20 @@
 import { AlertTriangle, Info, Bell, Activity } from "lucide-react";
 
-export function SelfLearningStatus() {
-  const notifications = [
+interface Alert {
+  id: number;
+  type: string;
+  icon: string;
+  title: string;
+  desc: string;
+  time: string;
+}
+
+interface SelfLearningStatusProps {
+  alerts: Alert[] | null;
+}
+
+export function SelfLearningStatus({ alerts }: SelfLearningStatusProps) {
+  const defaultNotifications = [
     {
       id: 1,
       type: "info",
@@ -28,6 +41,11 @@ export function SelfLearningStatus() {
     }
   ];
 
+  const notifications = alerts ? alerts.map((a: Alert) => ({
+    ...a,
+    icon: a.icon === "Info" ? Info : a.icon === "Activity" ? Activity : Bell
+  })) : defaultNotifications;
+
   return (
     <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 h-full flex flex-col shadow-sm">
       <div className="flex items-center gap-2 mb-6">
@@ -50,7 +68,7 @@ export function SelfLearningStatus() {
       </div>
 
       <div className="flex-1 overflow-y-auto space-y-4 pr-2">
-        {notifications.map((notif) => {
+        {notifications.map((notif: typeof defaultNotifications[0]) => {
           const Icon = notif.icon;
           return (
             <div key={notif.id} className="flex items-start gap-3 pb-4 border-b border-[var(--border)] last:border-0">

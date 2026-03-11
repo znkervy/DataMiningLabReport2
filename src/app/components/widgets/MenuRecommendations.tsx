@@ -5,7 +5,7 @@ const imgPaldeanBurger = '/images/Paldean Form Wooper Burger.png';
 const imgCocoa = '/images/Cocoa.png';
 const imgLatte = '/images/Pokemon Latte.png';
 
-interface Recommendation {
+export interface Recommendation {
   id: string;
   type: "promo" | "placement";
   title: string;
@@ -14,8 +14,12 @@ interface Recommendation {
   image: string;
 }
 
-export function MenuRecommendations() {
-  const [recommendations, setRecommendations] = useState<Recommendation[]>([
+interface MenuRecommendationsProps {
+  recommendations: Recommendation[] | null;
+}
+
+export function MenuRecommendations({ recommendations }: MenuRecommendationsProps) {
+  const defaultRecommendations: Recommendation[] = [
     {
       id: "1",
       type: "promo",
@@ -40,14 +44,18 @@ export function MenuRecommendations() {
       impact: "Est. +15% margin",
       image: imgLatte,
     }
-  ]);
+  ];
+
+  const [recs, setRecs] = useState<Recommendation[]>(
+    recommendations && recommendations.length > 0 ? recommendations : defaultRecommendations
+  );
 
   const handleApprove = (id: string) => {
-    setRecommendations(recommendations.filter(rec => rec.id !== id));
+    setRecs(recs.filter(rec => rec.id !== id));
   };
 
   const handleReject = (id: string) => {
-    setRecommendations(recommendations.filter(rec => rec.id !== id));
+    setRecs(recs.filter(rec => rec.id !== id));
   };
 
   return (
@@ -56,11 +64,11 @@ export function MenuRecommendations() {
         <Sparkles className="w-5 h-5 text-[var(--cafe-wood)]" />
         <h3 className="font-semibold text-[var(--foreground)]">AI Business Decisions</h3>
         <span className="ml-2 text-xs font-semibold bg-[#fff8e1] text-[var(--cafe-wood)] px-2.5 py-0.5 rounded-full border border-[var(--pikachu-yellow)]">
-          {recommendations.length} Pending
+          {recs.length} Pending
         </span>
       </div>
       
-      {recommendations.length === 0 ? (
+      {recs.length === 0 ? (
         <div className="text-center py-12 bg-[var(--input-background)] rounded-xl border border-[var(--border)]">
           <div className="w-16 h-16 bg-[#e6f4ea] rounded-full flex items-center justify-center mx-auto mb-4 border border-[var(--success-green)]">
             <Check className="w-8 h-8 text-[var(--success-green)]" />
@@ -72,7 +80,7 @@ export function MenuRecommendations() {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {recommendations.map((rec) => (
+          {recs.map((rec) => (
             <div
               key={rec.id}
               className="flex flex-col p-5 bg-white rounded-xl border border-[var(--border)] hover:border-[var(--primary)] hover:shadow-md transition-all"
